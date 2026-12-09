@@ -15,8 +15,13 @@ For improving an existing skill or tool from a run's notes, follow `improve.md` 
 
 ## Split
 
-- Scripts do what's deterministic: fetching, parsing, checks, ranking, writes. The model does only judgment: classification, wording, reading threads.
+- Scripts do what's deterministic: fetching, parsing, checks, ranking, writes. The model does only judgment: classification, wording, reading threads. Where the user decides, the skill gives a recommendation with its uncertainty, not an open choice.
 - If a rule can be code, make it code rather than prose. When the user asked for prose, make that change and offer the code as a follow-up.
+
+## Triggering
+
+- The description decides when the skill loads. Scope it by what the work needs (a marker file, a named domain or tool). Every trigger phrase names that domain ("copyedit the book", not "editorial review" or "review"), so phrases other domains share don't load it.
+- Check it against the installed skills' descriptions. Exclude only what another skill covers, and say that adjacent uses are fine when someone asks for the skill by name.
 
 ## Tokens
 
