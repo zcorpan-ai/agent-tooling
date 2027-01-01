@@ -12,6 +12,22 @@ An agent skill, `build-tooling`, also packaged as a Claude Code plugin, for crea
 
 https://raw.githubusercontent.com/zcorpan-ai/agent-tooling/main/skills/build-tooling/improve.md
 
+## Opting out, and sandboxes
+
+Skills that follow `improve.md` keep notes about their own problems on your machine, and may offer a PR. Say "don't ask again" to turn that off for a skill, or "keep offering" to drop the reminder. Or edit the lists yourself: `opt-out` and `opt-in` in `~/.local/state/skill-improvement/` (under `$XDG_STATE_HOME` if set), one skill id per line, e.g. `github.com/zcorpan-ai/agent-tooling#build-tooling`.
+
+In Claude Code's sandbox, commands can't write there by default. To let skills save notes and your choices, add the directory to your user settings (`~/.claude/settings.json`):
+
+```json
+{
+  "sandbox": {
+    "filesystem": {
+      "allowWrite": ["~/.local/state/skill-improvement"]
+    }
+  }
+}
+```
+
 ## Install
 
 From Claude Code, either from this repo's marketplace:
