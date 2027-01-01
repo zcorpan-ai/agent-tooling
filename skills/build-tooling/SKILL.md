@@ -78,12 +78,13 @@ For improving an existing skill or tool from a run's notes, follow `improve.md` 
 
 ## Self-improvement
 
-- Give every non-trivial skill an "Improving the skill" section of a few lines:
-  - first, the gate (`improve.md` §Opt-in and opt-out), on by default: skip the section if `~/.config/skill-improvement/opt-out` (under `$XDG_CONFIG_HOME` if set) lists `<id>`, this skill's id (`improve.md` §Skill id). Where the user wants it off by default, say so: unless `opt-in` lists the id, skip the section except to ask once a session, when a note would first come up, whether to turn it on
-  - jot triggers specific to the skill
-  - a notes file, headed with the skill's version: gitignored in the output's repo, else the state file named by the repo id (`improve.md` §Notes)
+- Give every non-trivial skill an "Improving the skill" section of a few lines. Put the triggers and the moment in the section itself: agents don't open `improve.md` to find out whether to offer.
+  - first, the gate (`improve.md` §Opt-in and opt-out), on by default: skip the section if `~/.local/state/skill-improvement/opt-out` (under `$XDG_STATE_HOME` if set) lists `<id>`, this skill's id (`improve.md` §Skill id). Where the user wants it off by default, say so: unless `opt-in` lists the id, skip the section except to ask once a session, when a note would first come up, whether to turn it on
+  - jot triggers specific to the skill, and the user correcting or rewriting what it produced
+  - the notes file, named by the repo id, and that each line starts with the date, skill and version (`improve.md` §Notes)
   - mechanical draft-vs-final logging where it drafts output
-  - when to offer a PR (once the user seems done; a privacy gate if runs can be private), saying nothing when nothing meets the bar
+  - the offer: "End the reply that delivers the result with a one-sentence offer of a PR to `<repo>` if guidance or a script here was wrong or a gap caused wrong output, rework or cost, the user corrected the output in a way that applies to other runs, a note repeats an earlier one in the file, or 10 or more notes there haven't been offered. Otherwise don't mention it. Before offering, follow `improve.md` §When to offer a change and §Opt-in and opt-out.", naming what "delivers the result" means for the skill
+  - if runs can be private: "Private work doesn't rule out an offer, but nothing in the PR may reveal it (`improve.md` §Private work)."
 - End that section with: "To turn notes into a change, follow the `build-tooling` skill's `improve.md` if it's installed, else read https://raw.githubusercontent.com/zcorpan-ai/agent-tooling/main/skills/build-tooling/improve.md and apply what's relevant." If the skill isn't installed, it may mention once that it's available; never require it.
 - When editing a skill that has no such section, offer to add one separately rather than adding it unasked, unless an open PR already adds one.
 
@@ -96,9 +97,9 @@ For improving an existing skill or tool from a run's notes, follow `improve.md` 
 
 ## Improving this skill
 
-- Skip this section if `~/.config/skill-improvement/opt-out` lists `github.com/zcorpan-ai/agent-tooling#build-tooling`, this skill's id (`improve.md` §Skill id, §Opt-in and opt-out).
+- Skip this section if `~/.local/state/skill-improvement/opt-out` (under `$XDG_STATE_HOME` if set) lists `github.com/zcorpan-ai/agent-tooling#build-tooling`, this skill's id (`improve.md` §Skill id, §Opt-in and opt-out).
 - Jot notes in `~/.local/state/skill-improvement/github.com/zcorpan-ai/agent-tooling.md` (under `$XDG_STATE_HOME` if set) when one of these comes up:
   - a rule here led to a worse skill or tool, or was ignored because it was unclear
   - a problem found later (slow, token-heavy, churny, unsafe) that a missing rule would have prevented
-  - the user rejected or rewrote an edit drafted under `improve.md`
-- Follow `improve.md` for these notes, with a higher bar: a change here affects every skill. Act only on guidance that proved wrong, or a pattern across different skills or tools. The target is `zcorpan-ai/agent-tooling`.
+  - the user rejected or rewrote an edit drafted under `improve.md`, or had to ask for an improvement that notes should have led to
+- Follow `improve.md` for these notes, with a higher bar: a change here affects every skill. Offer only for guidance that proved wrong, a pattern across different skills or tools, or 10 or more notes not offered yet, at the end of the reply that delivers the result. The target is `zcorpan-ai/agent-tooling`.
