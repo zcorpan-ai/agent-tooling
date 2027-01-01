@@ -30,8 +30,8 @@ Rules for turning notes from a run into a change to a skill, plugin, or the scri
 - In neither, for a skill whose section says it's off by default: jot no notes. The first time in a session a note would come up, ask once whether to turn self-improvement on for the skill. With no answer, it stays off.
 - When the user turns it on or off, in any words, add the skill's id to that file (creating it if needed) and remove it from the other. Keep the existing notes. Confirm the change, saying that asking undoes it.
 - If you can't write there, follow the choice for the rest of the session and give the user the command that saves it. If Claude Code's sandbox is what blocks it, add that `"~/.local/state/skill-improvement"` in `sandbox.filesystem.allowWrite` in their user settings lets skills save choices and notes themselves.
-- If reading a list is denied, the user may have opted out: jot notes but make no offers, say so once when you would have made one, and don't try another way to read it. A skill that's off by default stays off.
-- The lists used to be in `~/.config/skill-improvement/` (under `$XDG_CONFIG_HOME` if set). Before the first offer in a session, for a skill the new lists don't name, check there too, if you can read it: follow what it lists, copy those lines to the new lists, and say so without asking. If you can't copy them, follow them silently. (Remove this line after June 2027.)
+- If reading a list there is denied, the user may have opted out: jot notes but make no offers, say so once when you would have made one, and don't try another way to read it. A skill that's off by default stays off.
+- The lists used to be in `~/.config/skill-improvement/` (under `$XDG_CONFIG_HOME` if set). Before the first offer in a session, for a skill the new lists don't name, check there too. If you can't read it, go on as if it were empty, without mentioning it. Else follow what it lists, copy those lines to the new lists, and say so without asking. If you can't copy them, follow them silently. (Remove this line after June 2027.)
 - This covers offers that come from notes, not follow-ups to a change the user asked for.
 
 ## When to offer a change
